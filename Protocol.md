@@ -7,6 +7,7 @@ This page will go through all the possible routes on the latest Nerdlock server 
 
 ## /_nerdlock/
 > /_nerdlock/ GET
+
 This route returns a simple "Hello World!" message, but doesn't actually have any use in functionality.
 
 Response:
@@ -19,6 +20,7 @@ https://nerd.mester.info/_nerdlock/
 ```
 
 > /_nerdlock/info GET
+
 This route returns basic information about the server, such as the version and if registration is allowed.
 
 Response:
@@ -32,6 +34,7 @@ https://nerd.mester.info/_nerdlock/info
 ```
 
 > /_nerdlock/sse GET
+
 This route serves as an SSE (Server-sent events) location, which returns important data such as updated user presence, new messages etc. to the client.
 It is required for clients to connect to this route to make sure they're getting data real time.
 
