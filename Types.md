@@ -3,7 +3,7 @@
 ## Overview
 This page explains the different data structures found in the Nerdlock protocol.
 
-The client is required to follow these structures when communicating with a Nerdlock server, but it is up to the client how it wants to store and manage them locally.
+The client is required to follow these structures when communicating with a Nerdlock server.
 
 The types are ordered in 3 categories: coming from server (as a response to an API call), going to server (as a request from the client) and always encrypted (only read by clients, server never has access to the data).
 
@@ -14,6 +14,8 @@ The types are ordered in 3 categories: coming from server (as a response to an A
 Most of the IDs listed here (unless specified) are Snowflakes with the epoch set to 1640995200 (Saturday, January 1, 2022 12:00:00 AM).
 
 Most of the encrypted data listed here (unless specified) are structured like this: **initialization vector encoded in Base64**.**encrypted payload using AES256-GCM encoded in Base64**.
+
+Example: `VGhpcyBpc24ndCBhY3R1YWxseSB0aGF0IHJhbmRvbSBkYXRhIGxvbA==.UmFuZG9tIGRhdGEgZ28gYWRmenNpODM3NDgzNFZERsOJTETDiUbDlg==`
 
 ## Coming from server
 These structures are found in server responses.
@@ -26,7 +28,7 @@ Properties:
 2. roomId: A string of the room's ID this message was sent in.
 3. messageId: A string of the message's ID.
 4. content: A string of the encrypted NerdMessageContent.
-5. signature: A string of the ECDSA+P-521 signature for the content, signed by the author's private identity key encoded with Base64.
+5. signature: A string of the ECDSA+P-521 signature for the content, signed by the author's private identity key encoded in Base64.
 6. attachments: An array of strings containing the IDs of the attachments that are connected to this message.
 7. createdAt: A number of the message's creation date in epoch milliseconds.
 8. lastModifiedAt: A number of when the message was last modified in epoch milliseconds. [same as createdAt if it hasn't been modified yet]
@@ -117,7 +119,7 @@ The type "roomInvite" is used to invite a user. It contains the room secret that
 
 Properties:
 1. roomId: The ID of the room the user was invited to.
-2. roomSecret: The 32 bit secret of the room encoded in Base64.
+2. roomSecret: The 32-byte secret of the room encoded in Base64.
 3. roomName: The name of the room the user was invited to.
 
 Example:
