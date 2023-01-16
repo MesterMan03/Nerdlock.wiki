@@ -2,14 +2,17 @@
 
 ## Overview
 This page explains the different data structures found in the Nerdlock protocol.
+
 The client is required to follow these structures when communicating with a Nerdlock server, but it is up to the client how it wants to store and manage them locally.
+
 The types are ordered in 3 categories: coming from server (as a response to an API call), going to server (as a request from the client) and always encrypted (only read by clients, server never has access to the data).
 
-**Important**
-These structures are what the client and server exchange with each other, but the server or the client might store them differently.
+> **Note**
+> These structures are what the client and server exchange with each other, but the server or the client might store them differently.
 
 ## Typical values
 Most of the IDs listed here (unless specified) are Snowflakes with the epoch set to 1640995200 (Saturday, January 1, 2022 12:00:00 AM).
+
 Most of the encrypted data listed here (unless specified) are structured like this: **initialization vector encoded in Base64**.**encrypted payload using AES256-GCM encoded in Base64**.
 
 ## Coming from server
@@ -51,9 +54,11 @@ Properties:
 2. ephemeralKey: A Base64 encoded string of the requesting user's public ECDH+P-521 ephemeral key.
 3. identityKey: A Base64 encoded string of the requesting user's public ECDH+P-521 identity key.
 4. preMessage: The encrypted premessage. The requested user is supposed to decrypt it after the secret key has been derived to verify if the protocol run has succeeded.
+
     A premessage must have the following JSON format:
     1. userId: Same as *from* in the original request.
     2. identity: Same as *identityKey* in the original request.
+
     A client should make sure these values match with the original request after it has successfully decrypted the premessage. If at least one of them doesn't match, the client should immediately abort the protocol run and raise an error.
 5. otKeyId: A number of the used one time key's ID (from 0 to 49).
 6. id: A random UUID to help identify requests, but it doesn't have any role in the actual X3DH protocol.
