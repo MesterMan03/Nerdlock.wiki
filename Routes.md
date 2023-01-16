@@ -179,7 +179,7 @@ Response data:
 1. username: A string with the username of the account.
 2. accessToken: A string of the JWT token used for authenticating specific routes.
 3. userId: A string of the account's ID.
-4. masterKey: An string of the user's master key. It's structured like this: **initialization vector encoded in Base64**.**salt encoded in Base64**.**payload encrypted with AES256-GCM encoded in Base64**. The 32-byte key is generated using PBKDF2 with the user's password and the salt using 10.000.000 iterations.
+4. masterKey: An string of the user's master key. It's structured like this: **initialization vector encoded in Base64**.**salt encoded in Base64**.**payload encrypted with AES256-GCM encoded in Base64**. The 32-byte key for encrypting/decrypting the master key is generated using PBKDF2 with the user's password and the salt using 10.000.000 iterations.
 5. public: An object containing the X3DH specific information of the user. For more information, [refer to the original specification](https://signal.org/docs/specifications/x3dh/)
 
     1. idenKey: An object containing the identity key pair of the user, generated before registering using ECDH+P-521 and never changed.
